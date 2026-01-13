@@ -1,0 +1,583 @@
+/**
+ * Intrinsics UI - Main Stylesheet
+ * A clean, modern UI for PF2E character sheets
+ * 
+ * This file contains base styles and CSS custom properties.
+ * Theme-specific colors are defined below using theme classes.
+ */
+
+/* ============================================================================
+   CSS Custom Properties - Base (overridden by themes)
+   ============================================================================ */
+
+:root {
+  /* Base colors - will be overridden by theme */
+  --intrinsics-bg-primary: #1a1a1a;
+  --intrinsics-bg-secondary: #252525;
+  --intrinsics-bg-tertiary: #2f2f2f;
+  --intrinsics-bg-input: #1f1f1f;
+  
+  --intrinsics-accent-primary: #9b59b6;
+  --intrinsics-accent-secondary: #8e44ad;
+  --intrinsics-accent-highlight: #a855f7;
+  --intrinsics-accent-muted: #6b3d7a;
+  
+  --intrinsics-text-primary: #e8e8e8;
+  --intrinsics-text-secondary: #b0b0b0;
+  --intrinsics-text-muted: #707070;
+  --intrinsics-text-accent: #d4a5e8;
+  
+  --intrinsics-border-primary: #3a3a3a;
+  --intrinsics-border-secondary: #4a4a4a;
+  --intrinsics-border-accent: #9b59b6;
+  
+  --intrinsics-success: #27ae60;
+  --intrinsics-warning: #f39c12;
+  --intrinsics-danger: #e74c3c;
+  --intrinsics-info: #3498db;
+  
+  /* Spacing */
+  --intrinsics-spacing-xs: 4px;
+  --intrinsics-spacing-sm: 8px;
+  --intrinsics-spacing-md: 12px;
+  --intrinsics-spacing-lg: 16px;
+  --intrinsics-spacing-xl: 24px;
+  
+  /* Border radius */
+  --intrinsics-radius-sm: 4px;
+  --intrinsics-radius-md: 6px;
+  --intrinsics-radius-lg: 8px;
+  
+  /* Transitions */
+  --intrinsics-transition-fast: 0.15s ease;
+  --intrinsics-transition-normal: 0.25s ease;
+}
+
+/* ============================================================================
+   Theme: Amethyst (Purple/Black)
+   ============================================================================ */
+
+.intrinsics-theme-purple-black {
+  --intrinsics-bg-primary: #0d0d0d;
+  --intrinsics-bg-secondary: #1a1520;
+  --intrinsics-bg-tertiary: #251d2e;
+  --intrinsics-bg-input: #120e16;
+  
+  --intrinsics-accent-primary: #9b59b6;
+  --intrinsics-accent-secondary: #8e44ad;
+  --intrinsics-accent-highlight: #b370d4;
+  --intrinsics-accent-muted: #5c3570;
+  
+  --intrinsics-text-primary: #e8e4ec;
+  --intrinsics-text-secondary: #b8aec4;
+  --intrinsics-text-muted: #6e5f7a;
+  --intrinsics-text-accent: #d4b5e8;
+  
+  --intrinsics-border-primary: #2d2435;
+  --intrinsics-border-secondary: #3d3248;
+  --intrinsics-border-accent: #9b59b6;
+}
+
+/* ============================================================================
+   Theme: Emerald (Green/Black)
+   ============================================================================ */
+
+.intrinsics-theme-green-black {
+  --intrinsics-bg-primary: #0d0d0d;
+  --intrinsics-bg-secondary: #121a15;
+  --intrinsics-bg-tertiary: #1a251d;
+  --intrinsics-bg-input: #0e1610;
+  
+  --intrinsics-accent-primary: #27ae60;
+  --intrinsics-accent-secondary: #1e8449;
+  --intrinsics-accent-highlight: #2ecc71;
+  --intrinsics-accent-muted: #1a5c35;
+  
+  --intrinsics-text-primary: #e4ece6;
+  --intrinsics-text-secondary: #aec4b4;
+  --intrinsics-text-muted: #5f7a66;
+  --intrinsics-text-accent: #a8e6c1;
+  
+  --intrinsics-border-primary: #1f2d24;
+  --intrinsics-border-secondary: #2d4035;
+  --intrinsics-border-accent: #27ae60;
+}
+
+/* ============================================================================
+   Base Sheet Styling
+   ============================================================================ */
+
+.intrinsics-ui-sheet {
+  /* Window chrome */
+  background: var(--intrinsics-bg-primary) !important;
+  color: var(--intrinsics-text-primary) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-lg) !important;
+}
+
+/* Window Header */
+.intrinsics-ui-sheet .window-header {
+  background: var(--intrinsics-bg-secondary) !important;
+  border-bottom: 1px solid var(--intrinsics-border-accent) !important;
+  color: var(--intrinsics-text-primary) !important;
+  padding: var(--intrinsics-spacing-sm) var(--intrinsics-spacing-md) !important;
+}
+
+.intrinsics-ui-sheet .window-header .window-title {
+  color: var(--intrinsics-text-accent) !important;
+  font-weight: 600;
+}
+
+.intrinsics-ui-sheet .window-header .header-button,
+.intrinsics-ui-sheet .window-header .close {
+  color: var(--intrinsics-text-secondary) !important;
+  transition: color var(--intrinsics-transition-fast);
+}
+
+.intrinsics-ui-sheet .window-header .header-button:hover,
+.intrinsics-ui-sheet .window-header .close:hover {
+  color: var(--intrinsics-accent-highlight) !important;
+}
+
+/* Window Content */
+.intrinsics-ui-sheet .window-content {
+  background: var(--intrinsics-bg-primary) !important;
+  color: var(--intrinsics-text-primary) !important;
+  padding: var(--intrinsics-spacing-md) !important;
+}
+
+/* ============================================================================
+   PF2E Character Sheet Specifics
+   ============================================================================ */
+
+/* Character Header */
+.intrinsics-ui-character-sheet .char-header,
+.intrinsics-ui-character-sheet header.sheet-header {
+  background: var(--intrinsics-bg-secondary) !important;
+  border-bottom: 2px solid var(--intrinsics-accent-primary) !important;
+  padding: var(--intrinsics-spacing-md) !important;
+}
+
+/* Character Name */
+.intrinsics-ui-character-sheet .char-name,
+.intrinsics-ui-character-sheet input[name="name"] {
+  color: var(--intrinsics-text-primary) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--intrinsics-border-secondary) !important;
+  font-size: 1.5em !important;
+  font-weight: bold !important;
+}
+
+.intrinsics-ui-character-sheet .char-name:focus,
+.intrinsics-ui-character-sheet input[name="name"]:focus {
+  border-bottom-color: var(--intrinsics-accent-primary) !important;
+  outline: none !important;
+}
+
+/* Sheet Navigation / Tabs */
+.intrinsics-ui-sheet .sheet-navigation,
+.intrinsics-ui-sheet nav.sheet-tabs {
+  background: var(--intrinsics-bg-secondary) !important;
+  border-bottom: 1px solid var(--intrinsics-border-primary) !important;
+}
+
+.intrinsics-ui-sheet .sheet-navigation .item,
+.intrinsics-ui-sheet nav.sheet-tabs .item {
+  color: var(--intrinsics-text-secondary) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: var(--intrinsics-spacing-sm) var(--intrinsics-spacing-md) !important;
+  transition: all var(--intrinsics-transition-fast);
+}
+
+.intrinsics-ui-sheet .sheet-navigation .item:hover,
+.intrinsics-ui-sheet nav.sheet-tabs .item:hover {
+  color: var(--intrinsics-text-primary) !important;
+  background: var(--intrinsics-bg-tertiary) !important;
+}
+
+.intrinsics-ui-sheet .sheet-navigation .item.active,
+.intrinsics-ui-sheet nav.sheet-tabs .item.active {
+  color: var(--intrinsics-text-accent) !important;
+  background: var(--intrinsics-bg-tertiary) !important;
+  border-bottom: 2px solid var(--intrinsics-accent-primary) !important;
+}
+
+/* ============================================================================
+   Form Elements
+   ============================================================================ */
+
+/* Input Fields */
+.intrinsics-ui-sheet input[type="text"],
+.intrinsics-ui-sheet input[type="number"],
+.intrinsics-ui-sheet input[type="password"],
+.intrinsics-ui-sheet input[type="search"],
+.intrinsics-ui-sheet textarea,
+.intrinsics-ui-sheet select {
+  background: var(--intrinsics-bg-input) !important;
+  color: var(--intrinsics-text-primary) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-sm) !important;
+  padding: var(--intrinsics-spacing-xs) var(--intrinsics-spacing-sm) !important;
+  transition: border-color var(--intrinsics-transition-fast);
+}
+
+.intrinsics-ui-sheet input[type="text"]:focus,
+.intrinsics-ui-sheet input[type="number"]:focus,
+.intrinsics-ui-sheet input[type="password"]:focus,
+.intrinsics-ui-sheet input[type="search"]:focus,
+.intrinsics-ui-sheet textarea:focus,
+.intrinsics-ui-sheet select:focus {
+  border-color: var(--intrinsics-accent-primary) !important;
+  outline: none !important;
+}
+
+.intrinsics-ui-sheet input::placeholder,
+.intrinsics-ui-sheet textarea::placeholder {
+  color: var(--intrinsics-text-muted) !important;
+}
+
+/* Buttons */
+.intrinsics-ui-sheet button,
+.intrinsics-ui-sheet .button {
+  background: var(--intrinsics-accent-muted) !important;
+  color: var(--intrinsics-text-primary) !important;
+  border: 1px solid var(--intrinsics-accent-primary) !important;
+  border-radius: var(--intrinsics-radius-sm) !important;
+  padding: var(--intrinsics-spacing-xs) var(--intrinsics-spacing-md) !important;
+  cursor: pointer;
+  transition: all var(--intrinsics-transition-fast);
+}
+
+.intrinsics-ui-sheet button:hover,
+.intrinsics-ui-sheet .button:hover {
+  background: var(--intrinsics-accent-primary) !important;
+  border-color: var(--intrinsics-accent-highlight) !important;
+}
+
+.intrinsics-ui-sheet button:active,
+.intrinsics-ui-sheet .button:active {
+  background: var(--intrinsics-accent-secondary) !important;
+}
+
+/* ============================================================================
+   Ability Scores & Stats
+   ============================================================================ */
+
+.intrinsics-ui-character-sheet .ability-scores,
+.intrinsics-ui-character-sheet .abilities {
+  background: var(--intrinsics-bg-secondary) !important;
+  border-radius: var(--intrinsics-radius-md) !important;
+  padding: var(--intrinsics-spacing-md) !important;
+}
+
+.intrinsics-ui-character-sheet .ability,
+.intrinsics-ui-character-sheet .ability-score {
+  background: var(--intrinsics-bg-tertiary) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-sm) !important;
+  padding: var(--intrinsics-spacing-sm) !important;
+  text-align: center;
+}
+
+.intrinsics-ui-character-sheet .ability-score .score,
+.intrinsics-ui-character-sheet .ability .value {
+  color: var(--intrinsics-text-accent) !important;
+  font-size: 1.5em !important;
+  font-weight: bold !important;
+}
+
+.intrinsics-ui-character-sheet .ability-score .modifier,
+.intrinsics-ui-character-sheet .ability .mod {
+  color: var(--intrinsics-accent-highlight) !important;
+  font-weight: bold !important;
+}
+
+.intrinsics-ui-character-sheet .ability-score label,
+.intrinsics-ui-character-sheet .ability .label {
+  color: var(--intrinsics-text-secondary) !important;
+  text-transform: uppercase !important;
+  font-size: 0.75em !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* ============================================================================
+   Item Lists
+   ============================================================================ */
+
+.intrinsics-ui-sheet .items-list,
+.intrinsics-ui-sheet .inventory-list,
+.intrinsics-ui-sheet .item-list {
+  background: transparent !important;
+}
+
+.intrinsics-ui-sheet .items-list .item,
+.intrinsics-ui-sheet .inventory-list .item,
+.intrinsics-ui-sheet .item-list .item {
+  background: var(--intrinsics-bg-secondary) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-sm) !important;
+  margin-bottom: var(--intrinsics-spacing-xs) !important;
+  padding: var(--intrinsics-spacing-sm) !important;
+  transition: all var(--intrinsics-transition-fast);
+}
+
+.intrinsics-ui-sheet .items-list .item:hover,
+.intrinsics-ui-sheet .inventory-list .item:hover,
+.intrinsics-ui-sheet .item-list .item:hover {
+  background: var(--intrinsics-bg-tertiary) !important;
+  border-color: var(--intrinsics-accent-muted) !important;
+}
+
+.intrinsics-ui-sheet .items-list .item-name,
+.intrinsics-ui-sheet .inventory-list .item-name,
+.intrinsics-ui-sheet .item-list .item-name {
+  color: var(--intrinsics-text-primary) !important;
+}
+
+.intrinsics-ui-sheet .items-list .item-controls,
+.intrinsics-ui-sheet .inventory-list .item-controls,
+.intrinsics-ui-sheet .item-list .item-controls {
+  color: var(--intrinsics-text-secondary) !important;
+}
+
+.intrinsics-ui-sheet .items-list .item-controls a:hover,
+.intrinsics-ui-sheet .inventory-list .item-controls a:hover,
+.intrinsics-ui-sheet .item-list .item-controls a:hover {
+  color: var(--intrinsics-accent-highlight) !important;
+}
+
+/* Item Headers */
+.intrinsics-ui-sheet .items-header,
+.intrinsics-ui-sheet .inventory-header {
+  background: var(--intrinsics-bg-tertiary) !important;
+  border-bottom: 1px solid var(--intrinsics-accent-primary) !important;
+  color: var(--intrinsics-text-secondary) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================================
+   Sidebar & Actions
+   ============================================================================ */
+
+.intrinsics-ui-character-sheet .sidebar,
+.intrinsics-ui-character-sheet aside {
+  background: var(--intrinsics-bg-secondary) !important;
+  border-left: 1px solid var(--intrinsics-border-primary) !important;
+}
+
+/* ============================================================================
+   Skills
+   ============================================================================ */
+
+.intrinsics-ui-character-sheet .skills-list,
+.intrinsics-ui-character-sheet .skill-list {
+  background: transparent !important;
+}
+
+.intrinsics-ui-character-sheet .skill {
+  background: var(--intrinsics-bg-secondary) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-sm) !important;
+  padding: var(--intrinsics-spacing-xs) var(--intrinsics-spacing-sm) !important;
+  margin-bottom: 2px !important;
+  transition: all var(--intrinsics-transition-fast);
+}
+
+.intrinsics-ui-character-sheet .skill:hover {
+  background: var(--intrinsics-bg-tertiary) !important;
+  border-color: var(--intrinsics-accent-muted) !important;
+}
+
+.intrinsics-ui-character-sheet .skill .skill-name {
+  color: var(--intrinsics-text-primary) !important;
+}
+
+.intrinsics-ui-character-sheet .skill .skill-mod {
+  color: var(--intrinsics-accent-highlight) !important;
+  font-weight: bold !important;
+}
+
+/* Proficiency indicators */
+.intrinsics-ui-character-sheet .proficiency-rank {
+  color: var(--intrinsics-accent-primary) !important;
+}
+
+/* ============================================================================
+   Spells Section
+   ============================================================================ */
+
+.intrinsics-ui-character-sheet .spellbook,
+.intrinsics-ui-character-sheet .spells-list {
+  background: transparent !important;
+}
+
+.intrinsics-ui-character-sheet .spell-level-header {
+  background: var(--intrinsics-bg-tertiary) !important;
+  border-bottom: 2px solid var(--intrinsics-accent-primary) !important;
+  color: var(--intrinsics-text-accent) !important;
+  padding: var(--intrinsics-spacing-sm) !important;
+}
+
+.intrinsics-ui-character-sheet .spell-slots {
+  background: var(--intrinsics-bg-input) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-sm) !important;
+  color: var(--intrinsics-text-primary) !important;
+}
+
+/* ============================================================================
+   HP & Resources
+   ============================================================================ */
+
+.intrinsics-ui-character-sheet .health,
+.intrinsics-ui-character-sheet .hp {
+  background: var(--intrinsics-bg-secondary) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-md) !important;
+  padding: var(--intrinsics-spacing-md) !important;
+}
+
+.intrinsics-ui-character-sheet .hp-current,
+.intrinsics-ui-character-sheet .health .current {
+  color: var(--intrinsics-success) !important;
+  font-size: 1.5em !important;
+  font-weight: bold !important;
+}
+
+.intrinsics-ui-character-sheet .hp-max,
+.intrinsics-ui-character-sheet .health .max {
+  color: var(--intrinsics-text-secondary) !important;
+}
+
+.intrinsics-ui-character-sheet .hp-temp,
+.intrinsics-ui-character-sheet .health .temp {
+  color: var(--intrinsics-info) !important;
+}
+
+/* ============================================================================
+   Scrollbars (Webkit)
+   ============================================================================ */
+
+.intrinsics-ui-sheet ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.intrinsics-ui-sheet ::-webkit-scrollbar-track {
+  background: var(--intrinsics-bg-primary);
+  border-radius: var(--intrinsics-radius-sm);
+}
+
+.intrinsics-ui-sheet ::-webkit-scrollbar-thumb {
+  background: var(--intrinsics-border-secondary);
+  border-radius: var(--intrinsics-radius-sm);
+}
+
+.intrinsics-ui-sheet ::-webkit-scrollbar-thumb:hover {
+  background: var(--intrinsics-accent-muted);
+}
+
+/* ============================================================================
+   NPC Sheet Specifics
+   ============================================================================ */
+
+.intrinsics-ui-npc-sheet .npc-header {
+  background: var(--intrinsics-bg-secondary) !important;
+  border-bottom: 2px solid var(--intrinsics-accent-primary) !important;
+}
+
+.intrinsics-ui-npc-sheet .cr,
+.intrinsics-ui-npc-sheet .level {
+  color: var(--intrinsics-accent-highlight) !important;
+  font-weight: bold !important;
+}
+
+.intrinsics-ui-npc-sheet .traits .trait {
+  background: var(--intrinsics-accent-muted) !important;
+  color: var(--intrinsics-text-primary) !important;
+  border: 1px solid var(--intrinsics-accent-primary) !important;
+  border-radius: var(--intrinsics-radius-sm) !important;
+  padding: 2px var(--intrinsics-spacing-sm) !important;
+}
+
+/* ============================================================================
+   Item Sheet Specifics
+   ============================================================================ */
+
+.intrinsics-ui-item-sheet .item-header {
+  background: var(--intrinsics-bg-secondary) !important;
+  border-bottom: 2px solid var(--intrinsics-accent-primary) !important;
+}
+
+.intrinsics-ui-item-sheet .item-properties {
+  background: var(--intrinsics-bg-tertiary) !important;
+  border-radius: var(--intrinsics-radius-md) !important;
+  padding: var(--intrinsics-spacing-md) !important;
+}
+
+.intrinsics-ui-item-sheet .item-description {
+  background: var(--intrinsics-bg-secondary) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-md) !important;
+  padding: var(--intrinsics-spacing-md) !important;
+}
+
+/* ============================================================================
+   Editor / Rich Text
+   ============================================================================ */
+
+.intrinsics-ui-sheet .editor {
+  background: var(--intrinsics-bg-input) !important;
+  border: 1px solid var(--intrinsics-border-primary) !important;
+  border-radius: var(--intrinsics-radius-sm) !important;
+}
+
+.intrinsics-ui-sheet .editor-content {
+  color: var(--intrinsics-text-primary) !important;
+}
+
+.intrinsics-ui-sheet .editor-content a {
+  color: var(--intrinsics-accent-highlight) !important;
+}
+
+/* ============================================================================
+   Tooltips
+   ============================================================================ */
+
+.intrinsics-ui-sheet [data-tooltip] {
+  position: relative;
+}
+
+/* ============================================================================
+   Rollable Elements
+   ============================================================================ */
+
+.intrinsics-ui-sheet .rollable {
+  cursor: pointer;
+  transition: color var(--intrinsics-transition-fast);
+}
+
+.intrinsics-ui-sheet .rollable:hover {
+  color: var(--intrinsics-accent-highlight) !important;
+  text-shadow: 0 0 8px var(--intrinsics-accent-primary);
+}
+
+/* ============================================================================
+   Drag & Drop Visual Feedback
+   ============================================================================ */
+
+.intrinsics-ui-sheet .drag-preview {
+  background: var(--intrinsics-bg-tertiary) !important;
+  border: 2px solid var(--intrinsics-accent-primary) !important;
+  border-radius: var(--intrinsics-radius-md) !important;
+}
+
+.intrinsics-ui-sheet .drop-target {
+  border: 2px dashed var(--intrinsics-accent-highlight) !important;
+  background: var(--intrinsics-accent-muted) !important;
+}

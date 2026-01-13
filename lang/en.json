@@ -1,0 +1,31 @@
+{
+  "INTRINSICS_UI": {
+    "settings": {
+      "theme": {
+        "name": "Theme",
+        "hint": "Select the color theme for character sheets.",
+        "choices": {
+          "purple-black": "Amethyst (Purple/Black)",
+          "green-black": "Emerald (Green/Black)"
+        }
+      },
+      "enableCharacterSheets": {
+        "name": "Style Character Sheets",
+        "hint": "Apply Intrinsics UI styling to PF2E character sheets."
+      },
+      "enableNPCSheets": {
+        "name": "Style NPC Sheets",
+        "hint": "Apply Intrinsics UI styling to PF2E NPC sheets."
+      },
+      "enableItemSheets": {
+        "name": "Style Item Sheets",
+        "hint": "Apply Intrinsics UI styling to PF2E item sheets."
+      }
+    },
+    "ui": {
+      "settingsTitle": "Intrinsics UI Settings",
+      "themeSection": "Theme Settings",
+      "sheetSection": "Sheet Styling"
+    }
+  }
+}
