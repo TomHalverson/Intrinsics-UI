@@ -3,9 +3,9 @@
   "title": "Intrinsics UI",
   "version": "1.0.0",
   "description": "A clean, modern UI overhaul for PF2E character sheets with customizable solid color themes.",
-  "url": "https://github.com/yourusername/intrinsics-ui",
-  "manifest": "https://github.com/yourusername/intrinsics-ui/releases/latest/download/module.json",
-  "download": "https://github.com/yourusername/intrinsics-ui/releases/download/v1.0.0/module.zip",
+  "url": "https://github.com/TomHalverson/Intrinsics-UI",
+  "manifest": "https://raw.githubusercontent.com/TomHalverson/Intrinsics-UI/refs/heads/main/module.json",
+  "download": "https://github.com/TomHalverson/Intrinsics-UI/archive/refs/heads/main.zip",
   "bugs": "https://github.com/yourusername/intrinsics-ui/issues",
   "readme": "https://github.com/yourusername/intrinsics-ui/blob/main/README.md",
   "license": "https://mit-license.org/",
@@ -16,8 +16,8 @@
   },
   "authors": [
     {
-      "name": "Tom",
-      "url": "https://github.com/yourusername"
+      "name": "Intrinsic",
+      "url": "https://github.com/TomHalverson"
     }
   ],
   "relationships": {
